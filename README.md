@@ -1,6 +1,6 @@
 # Aplikasi Manajemen Perpustakaan
 
-Aplikasi sederhana berbasis Python dan FastAPI untuk mengelola buku menggunakan List dan Dictionary. Frontend menggunakan HTML, CSS, dan JavaScript.
+Aplikasi sederhana berbasis Python dan FastAPI untuk mengelola buku menggunakan List dan Dictionary. Frontend menggunakan HTML, CSS, dan JavaScript. Dashboard, daftar buku, formulir, dan detail buku tersedia di halaman terpisah.
 
 ## Fitur
 
@@ -11,12 +11,25 @@ Aplikasi sederhana berbasis Python dan FastAPI untuk mengelola buku menggunakan 
 - Hapus buku
 - Detail buku
 
+## Halaman aplikasi
+
+- Dashboard: `/`
+- Daftar dan pencarian buku: `/books`
+- Tambah buku: `/books/new`
+- Ubah buku: `/books/{id}/edit`
+- Detail buku: `/books/{id}`
+
+Penghapusan buku tersedia sebagai aksi pada daftar buku.
+
 ## Struktur proyek
 
 ```text
 main.py
 static/
   index.html
+  books.html
+  book-form.html
+  book-detail.html
   style.css
   app.js
 requirements.txt

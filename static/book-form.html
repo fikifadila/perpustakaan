@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f3">
+  <title>Form Buku — Ruang Baca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css?v=3">
+</head>
+<body data-page="form">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-content">
+      <header class="topbar" id="topbar"></header>
+      <div class="page-content">
+        <div class="page-heading-row">
+          <div class="page-heading">
+            <p class="section-kicker">FORMULIR KOLEKSI</p>
+            <h1 id="pageTitle">Tambah buku</h1>
+            <p id="pageDescription">Masukkan informasi buku ke dalam koleksi perpustakaan.</p>
+          </div>
+          <a class="secondary-button" href="/books"><span>←</span> Kembali ke daftar</a>
+        </div>
+
+        <section class="form-layout">
+          <div class="editor-panel panel form-page-panel" id="formPanel">
+            <div class="editor-heading">
+              <span class="editor-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M5 4.5h11.5A2.5 2.5 0 0 1 19 7v13H7a2 2 0 0 1-2-2V4.5Z"/><path d="M5 17.5A2.5 2.5 0 0 1 7.5 15H19"/></svg>
+              </span>
+              <p class="section-kicker">INFORMASI BUKU</p>
+              <h2 id="formTitle">Detail buku</h2>
+              <p class="panel-description">Isi semua kolom yang tersedia.</p>
+            </div>
+            <form id="bookForm" class="book-form">
+              <input type="hidden" id="bookId">
+              <label for="title">Judul buku <span>*</span></label>
+              <input id="title" type="text" placeholder="Contoh: Laskar Pelangi" required maxlength="150">
+              <label for="author">Nama pengarang <span>*</span></label>
+              <input id="author" type="text" placeholder="Contoh: Andrea Hirata" required maxlength="100">
+              <div class="form-row">
+                <div>
+                  <label for="year">Tahun terbit <span>*</span></label>
+                  <input id="year" type="number" placeholder="2024" min="1000" max="2100" required>
+                </div>
+                <div>
+                  <label for="category">Kategori <span>*</span></label>
+                  <input id="category" type="text" placeholder="Contoh: Novel" required maxlength="50">
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" id="submitButton" class="primary-button form-submit">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7.5"/></svg>
+                  <span>Simpan buku</span>
+                </button>
+                <a class="cancel-button cancel-link" href="/books">Batal</a>
+              </div>
+              <p class="form-hint"><span>*</span> Semua kolom wajib diisi</p>
+            </form>
+          </div>
+          <aside class="form-side-note">
+            <span class="note-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 14.6 9l5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8L12 3.5Z"/></svg>
+            </span>
+            <p class="section-kicker">CATATAN</p>
+            <h2>Informasi yang jelas memudahkan pencarian.</h2>
+            <p>Pastikan judul, pengarang, tahun terbit, dan kategori diisi dengan benar.</p>
+          </aside>
+        </section>
+        <footer class="page-footer"><span>RUANG BACA</span><span>Formulir data buku</span></footer>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js?v=3"></script>
+</body>
+</html>

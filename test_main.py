@@ -12,6 +12,25 @@ def test_dashboard():
     assert response.json()["total_books"] >= 3
 
 
+def test_frontend_pages_are_separate():
+    pages = [
+        "/",
+        "/books",
+        "/books/new",
+        "/books/1/edit",
+        "/books/1",
+    ]
+    for path in pages:
+        response = client.get(path)
+        assert response.status_code == 200
+        assert "text/html" in response.headers["content-type"]
+
+
+def test_missing_book_pages_return_not_found():
+    assert client.get("/books/99999").status_code == 404
+    assert client.get("/books/99999/edit").status_code == 404
+
+
 def test_get_all_books():
     response = client.get("/api/books")
     assert response.status_code == 200

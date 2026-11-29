@@ -132,6 +132,30 @@ def dashboard():
     return FileResponse(static_dir / "index.html")
 
 
+@app.get("/books")
+def book_list_page():
+    return FileResponse(static_dir / "books.html")
+
+
+@app.get("/books/new")
+def create_book_page():
+    return FileResponse(static_dir / "book-form.html")
+
+
+@app.get("/books/{book_id}/edit")
+def edit_book_page(book_id: int):
+    if library.get_by_id(book_id) is None:
+        raise HTTPException(status_code=404, detail="Buku tidak ditemukan")
+    return FileResponse(static_dir / "book-form.html")
+
+
+@app.get("/books/{book_id}")
+def book_detail_page(book_id: int):
+    if library.get_by_id(book_id) is None:
+        raise HTTPException(status_code=404, detail="Buku tidak ditemukan")
+    return FileResponse(static_dir / "book-detail.html")
+
+
 @app.get("/api/dashboard")
 def get_dashboard():
     try:

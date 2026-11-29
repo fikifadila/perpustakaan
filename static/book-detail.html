@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f3">
+  <title>Detail Buku — Ruang Baca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css?v=3">
+</head>
+<body data-page="detail">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-content">
+      <header class="topbar" id="topbar"></header>
+      <div class="page-content">
+        <div class="page-heading-row">
+          <div class="page-heading">
+            <p class="section-kicker">INFORMASI KOLEKSI</p>
+            <h1>Detail buku</h1>
+            <p>Informasi lengkap buku yang tersimpan di perpustakaan.</p>
+          </div>
+          <a class="secondary-button" href="/books"><span>←</span> Kembali ke daftar</a>
+        </div>
+        <section id="detailCard" class="detail-page-card panel">
+          <div class="detail-loading">Memuat informasi buku...</div>
+        </section>
+        <footer class="page-footer"><span>RUANG BACA</span><span>Detail koleksi buku</span></footer>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f3">
+  <title>Daftar Buku — Ruang Baca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css?v=3">
+</head>
+<body data-page="books">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-content">
+      <header class="topbar" id="topbar"></header>
+      <div class="page-content">
+        <div class="page-heading-row">
+          <div class="page-heading">
+            <p class="section-kicker">KOLEKSI PERPUSTAKAAN</p>
+            <h1>Daftar buku</h1>
+            <p>Temukan dan kelola semua buku yang tersimpan.</p>
+          </div>
+          <a class="primary-button page-add-button" href="/books/new">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Tambah buku
+          </a>
+        </div>
+
+        <section class="collection-panel panel books-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">RAK BUKU</p>
+              <h2>Koleksi buku</h2>
+              <p class="panel-description">Cari berdasarkan judul, pengarang, atau kategori.</p>
+            </div>
+            <span class="collection-count" id="visibleCount">0 buku</span>
+          </div>
+
+          <form id="searchForm" class="search-bar">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+            <input id="searchInput" type="search" placeholder="Cari buku..." aria-label="Cari judul, pengarang, atau kategori">
+            <button type="submit" class="search-button">Cari buku</button>
+            <button id="resetButton" type="button" class="reset-button" aria-label="Hapus pencarian">Reset</button>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>JUDUL BUKU</th><th>PENGARANG</th><th>TAHUN</th><th>KATEGORI</th><th class="actions-heading">AKSI</th></tr>
+              </thead>
+              <tbody id="bookTable"></tbody>
+            </table>
+            <div id="emptyState" class="empty-state" hidden>
+              <span class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M5 4.5h11.5A2.5 2.5 0 0 1 19 7v13H7a2 2 0 0 1-2-2V4.5Z"/><path d="M5 17.5A2.5 2.5 0 0 1 7.5 15H19"/></svg>
+              </span>
+              <strong id="emptyTitle">Belum ada buku</strong>
+              <p id="emptyMessage">Tambahkan buku pertama ke koleksi perpustakaan.</p>
+              <a href="/books/new" class="empty-link">Tambah buku <span>→</span></a>
+            </div>
+          </div>
+          <div class="table-footer"><span id="tableSummary">Memuat daftar buku...</span><span class="footer-mark">Koleksi perpustakaan <i></i></span></div>
+        </section>
+        <footer class="page-footer"><span>RUANG BACA</span><span>Daftar dan pencarian buku</span></footer>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js?v=3"></script>
+</body>
+</html>
