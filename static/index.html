@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perpustakaan</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Aplikasi Manajemen Perpustakaan</h1>
+
+    <section class="card dashboard">
+      <h2>Dashboard</h2>
+      <p>Total buku: <strong id="totalBooks">0</strong></p>
+    </section>
+
+    <section class="card">
+      <h2>Daftar Buku</h2>
+      <form id="searchForm" class="search">
+        <input id="searchInput" type="search" placeholder="Cari judul, pengarang, atau kategori">
+        <button type="submit">Cari</button>
+        <button id="resetButton" type="button">Reset</button>
+      </form>
+
+      <table>
+        <thead>
+          <tr><th>Judul</th><th>Pengarang</th><th>Tahun</th><th>Kategori</th><th>Aksi</th></tr>
+        </thead>
+        <tbody id="bookTable"></tbody>
+      </table>
+      <p id="emptyMessage" class="empty"></p>
+    </section>
+
+    <section class="card">
+      <h2 id="formTitle">Tambah Buku</h2>
+      <form id="bookForm">
+        <input type="hidden" id="bookId">
+        <label>Judul</label>
+        <input id="title" type="text" required maxlength="150">
+        <label>Pengarang</label>
+        <input id="author" type="text" required maxlength="100">
+        <label>Tahun</label>
+        <input id="year" type="number" min="1000" max="2100" required>
+        <label>Kategori</label>
+        <input id="category" type="text" required maxlength="50">
+        <button type="submit" id="submitButton">Tambah</button>
+        <button type="button" id="cancelButton" hidden>Batal</button>
+      </form>
+    </section>
+  </main>
+
+  <div id="detailModal" class="modal" hidden>
+    <div class="modal-content">
+      <button id="closeModal" class="close" type="button">&times;</button>
+      <h2>Detail Buku</h2>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
