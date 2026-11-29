@@ -74,14 +74,16 @@ class Library:
     def search(self, keyword: str) -> list[dict]:
         keyword = keyword.lower().strip()
         if keyword == "":
-            return self.get_all()
-
-        result = []
-        for book in self.__books:
-            data = book.to_dict()
-            text = f"{data['title']} {data['author']} {data['category']}".lower()
-            if keyword in text:
-                result.append(data)
+            result = self.get_all()
+        else:
+            result = []
+            for book in self.__books:
+                data = book.to_dict()
+                title = data["title"].lower()
+                author = data["author"].lower()
+                category = data["category"].lower()
+                if keyword in title or keyword in author or keyword in category:
+                    result.append(data)
         return result
 
     def add(self, title: str, author: str, year: int, category: str) -> dict:
