@@ -293,13 +293,20 @@ tbody tr:hover { background: #fcfdfb; }
 .page-footer { display: flex; justify-content: space-between; padding: 21px 1px 0; color: #a0a8a2; font-size: 8px; }
 .page-footer span:first-child { color: #75867a; font-size: 8px; font-weight: 700; letter-spacing: 1.2px; }
 
-.modal { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 20px; }
+.modal { position: fixed; inset: 0; z-index: 10; display: grid; width: 100%; height: 100%; max-width: none; max-height: none; place-items: center; margin: 0; padding: 20px; border: 0; background: transparent; color: inherit; }
+dialog.modal:not([open]) { display: none; }
+.modal::backdrop { background: transparent; }
 .modal-backdrop { position: absolute; inset: 0; background: rgba(24, 39, 30, .42); backdrop-filter: blur(3px); }
 .modal-content { position: relative; width: min(420px, 100%); padding: 26px; border: 1px solid #edf0eb; border-radius: 12px; background: white; box-shadow: 0 22px 70px rgba(24, 39, 30, .2); animation: modal-in .18s ease-out; }
 @keyframes modal-in { from { opacity: 0; transform: translateY(8px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
 .modal-close { position: absolute; top: 13px; right: 14px; width: 29px; height: 29px; border: 0; border-radius: 6px; background: #f4f6f3; color: #758078; font-size: 21px; line-height: 1; }
 .modal-kicker { color: #87988b; font-size: 8px; font-weight: 700; letter-spacing: 1.4px; }
 .modal-content h2 { margin: 7px 0 17px; color: #28382f; font-family: var(--font-heading); font-size: 21px; letter-spacing: -.6px; }
+.modal-content > p { margin: 0; color: #748078; font-size: 11px; line-height: 1.7; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 23px; }
+.danger-button { min-height: 35px; padding: 0 12px; border: 1px solid #a44f3d; border-radius: 6px; background: #a44f3d; color: #fff; font-size: 10px; font-weight: 600; }
+.danger-button:hover { border-color: #883e30; background: #883e30; }
+.modal button:focus-visible { outline: 2px solid #6f9c79; outline-offset: 3px; }
 .detail-list { display: grid; gap: 0; margin: 0; }
 .detail-list div { display: flex; justify-content: space-between; gap: 18px; padding: 11px 0; border-top: 1px solid #edf0ec; }
 .detail-list dt { color: #8b958f; font-size: 10px; }

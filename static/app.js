@@ -1,6 +1,8 @@
 const page = document.body.dataset.page;
 const toast = document.getElementById("toast");
+const deleteModal = document.getElementById("deleteModal");
 let toastTimer;
+let pendingDeleteId = null;
 
 async function api(url, options = {}) {
   const response = await fetch(url, options);
@@ -21,6 +23,23 @@ function showToast(message, isError = false) {
   toast.classList.toggle("error", isError);
   toast.classList.add("visible");
   toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 3000);
+}
+
+function openDeleteModal(bookId, title) {
+  pendingDeleteId = bookId;
+  document.getElementById("deleteModalDescription").textContent =
+    `“${title}” akan dihapus dari koleksi dan tidak dapat dipulihkan.`;
+  deleteModal.showModal();
+  deleteModal.querySelector("button[data-action='cancel-delete']").focus();
+}
+
+function confirmDeleteBook() {
+  if (pendingDeleteId === null) return;
+  const bookId = pendingDeleteId;
+  pendingDeleteId = null;
+  deleteModal.close();
+  document.getElementById("searchInput").focus();
+  deleteBook(bookId);
 }
 
 function escapeHtml(value) {
@@ -178,7 +197,6 @@ async function loadBooks(query = "") {
 }
 
 async function deleteBook(bookId) {
-  if (!window.confirm("Hapus buku ini dari koleksi?")) return;
   try {
     await api(`/api/books/${bookId}`, { method: "DELETE" });
     await Promise.all([
@@ -205,8 +223,20 @@ function initializeBooksPage() {
   });
   document.getElementById("bookTable").addEventListener("click", (event) => {
     const button = event.target.closest("button[data-action='delete']");
-    if (button) deleteBook(Number(button.dataset.id));
+    if (button) {
+      const title = button.closest("tr").querySelector(".book-title-copy strong").textContent;
+      openDeleteModal(Number(button.dataset.id), title);
+    }
   });
+  deleteModal.addEventListener("click", (event) => {
+    const action = event.target.closest("[data-action]")?.dataset.action;
+    if (action === "cancel-delete") {
+      pendingDeleteId = null;
+      deleteModal.close();
+    }
+    if (action === "confirm-delete") confirmDeleteBook();
+  });
+  deleteModal.addEventListener("cancel", () => { pendingDeleteId = null; });
 
   const status = new URLSearchParams(window.location.search).get("status");
   if (status === "added") showToast("Buku berhasil ditambahkan.");
